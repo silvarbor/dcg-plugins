@@ -57,3 +57,8 @@ DENY	xlong_env_gh_secret	silvarbor.access_boundary:gh-secret-write	env-long	gh s
 DENY	xlong_wrappers_gh_secret	silvarbor.access_boundary:gh-secret-write	wrappers-long	gh secret set TOKEN --body value
 DENY	xlong_env_npm_publish	silvarbor.access_boundary:registry-publish	env-long	npm publish
 DENY	xlong_wrappers_npm_publish	silvarbor.access_boundary:registry-publish	wrappers-long	npm publish
+# A long command with a heredoc body must finish evaluation: registry-publish
+# once exceeded its regex step limit on it and dcg denied it unverified. Its
+# neighbouring publish must still deny.
+ALLOW	env_commit_heredoc_push	-	env	@fixture:commit-heredoc-push-pr.txt
+DENY	env_commit_heredoc_publish	silvarbor.access_boundary:registry-publish	env	@fixture:commit-heredoc-then-publish.txt

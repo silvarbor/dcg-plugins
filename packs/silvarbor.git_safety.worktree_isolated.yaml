@@ -28,7 +28,7 @@ id: silvarbor.git_safety
 
 name: Git Safety - Worktree-Isolated Agents
 
-version: 2.1.0
+version: 2.1.1
 
 description: |
   Protects resources that remain shared when each agent uses a separate Git
@@ -84,8 +84,13 @@ destructive_patterns:
       Ask the user to force-remove a worktree after they confirm that it is
       idle.
 
+  # The prune dry-run exception is a token walk, not a lookahead: the match
+  # must reach the end of the command segment through tokens other than one
+  # starting `-n` or `--dry-run` at a word boundary. A lookahead put the rule
+  # on dcg's backtracking engine, whose per-pattern step limit long commands
+  # exceeded, and dcg denies a command it cannot finish checking.
   - name: git-shared-recovery-data-destroy
-    pattern: (?:^|[\n;&|(]|\b(?:then|else|do)\s+)\s*(?:[A-Za-z_][A-Za-z0-9_]*=(?:[^\s&;|`()<>"']*|'[^']*'|"(?:[^"\\]|\\.)*")\s+)*(?:(?:sudo|command|nohup|time)\s+)*(?:[^\s&;|`()<>]*/)?git\s+(?:(?:-(?:C|c)\s+(?:[^\s&;|`()<>"']+|'[^']*'|"(?:[^"\\]|\\.)*")\s+)|(?:-[^\s&;|`()<>]+\s+))*(?:gc\s+(?:[^\s&;|`()<>]+\s+)*--prune=(?:now|all)\b|prune\b(?!-)(?!(?:\s+[^\s&;|`()<>]+)*\s+(?:-n|--dry-run)\b)|reflog\s+expire\s+(?:[^\s&;|`()<>]+\s+)*--expire(?:-unreachable)?(?:=|\s+)(?:now|all)\b)
+    pattern: (?:^|[\n;&|(]|\b(?:then|else|do)\s+)\s*(?:[A-Za-z_][A-Za-z0-9_]*=(?:[^\s&;|`()<>"']*|'[^']*'|"(?:[^"\\]|\\.)*")\s+)*(?:(?:sudo|command|nohup|time)\s+)*(?:[^\s&;|`()<>]*/)?git\s+(?:(?:-(?:C|c)\s+(?:[^\s&;|`()<>"']+|'[^']*'|"(?:[^"\\]|\\.)*")\s+)|(?:-[^\s&;|`()<>]+\s+))*(?:gc\s+(?:[^\s&;|`()<>]+\s+)*--prune=(?:now|all)\b|prune(?:[^\w\s&;|`()<>\-]|(?:\s+(?:[^\s&;|`()<>\-][^\s&;|`()<>]*|-|-[^\s&;|`()<>n\-][^\s&;|`()<>]*|-n\w[^\s&;|`()<>]*|--|--[^\s&;|`()<>d][^\s&;|`()<>]*|--d|--d[^\s&;|`()<>r][^\s&;|`()<>]*|--dr|--dr[^\s&;|`()<>y][^\s&;|`()<>]*|--dry|--dry[^\s&;|`()<>\-][^\s&;|`()<>]*|--dry-|--dry-[^\s&;|`()<>r][^\s&;|`()<>]*|--dry-r|--dry-r[^\s&;|`()<>u][^\s&;|`()<>]*|--dry-ru|--dry-ru[^\s&;|`()<>n][^\s&;|`()<>]*|--dry-run\w[^\s&;|`()<>]*))*\s*(?:$|[&;|`()<>]))|reflog\s+expire\s+(?:[^\s&;|`()<>]+\s+)*--expire(?:-unreachable)?(?:=|\s+)(?:now|all)\b)
     severity: critical
     description: immediate Git object or reflog expiration blocked - destroys recovery data shared by every worktree
     explanation: |

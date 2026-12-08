@@ -1,0 +1,80 @@
+cd /repo; cat > ../msg.txt <<'EOF'
+build(dcg): verify the packs against dcg 0.18.1
+
+Pin dcg v0.18.1 in CI. Each target pins the checksum of its own tarball,
+checked against the release digests: x86_64-unknown-linux-musl and
+aarch64-apple-darwin.
+
+tests/baseline.json is regenerated from the 0.18.1 binary. Only the
+recorded binary version, the generation time and per-case durations
+change; every corpus case keeps its verdict and rule ID. dcg 0.18.1 still
+passes a wrong-rule denial in its own harness, so the independent rule ID
+check stays and the docs name 0.18.1.
+
+Verification: passing (test/run.sh, validate-packs.sh, dprint check).
+EOF
+git add -A && git commit -q -F ../msg.txt && git push -q -u origin build/baseline 2>&1 | tail -2; gh pr create --base main --head build/baseline --title 'build(dcg): verify the packs against dcg 0.18.1' --body-file ../msg.txt
+cd /repo; cat > ../msg.txt <<'EOF'
+build(dcg): verify the packs against dcg 0.18.1
+
+Pin dcg v0.18.1 in CI. Each target pins the checksum of its own tarball,
+checked against the release digests: x86_64-unknown-linux-musl and
+aarch64-apple-darwin.
+
+tests/baseline.json is regenerated from the 0.18.1 binary. Only the
+recorded binary version, the generation time and per-case durations
+change; every corpus case keeps its verdict and rule ID. dcg 0.18.1 still
+passes a wrong-rule denial in its own harness, so the independent rule ID
+check stays and the docs name 0.18.1.
+
+Verification: passing (test/run.sh, validate-packs.sh, dprint check).
+EOF
+git add -A && git commit -q -F ../msg.txt && git push -q -u origin build/baseline 2>&1 | tail -2; gh pr create --base main --head build/baseline --title 'build(dcg): verify the packs against dcg 0.18.1' --body-file ../msg.txt
+cd /repo; cat > ../msg.txt <<'EOF'
+build(dcg): verify the packs against dcg 0.18.1
+
+Pin dcg v0.18.1 in CI. Each target pins the checksum of its own tarball,
+checked against the release digests: x86_64-unknown-linux-musl and
+aarch64-apple-darwin.
+
+tests/baseline.json is regenerated from the 0.18.1 binary. Only the
+recorded binary version, the generation time and per-case durations
+change; every corpus case keeps its verdict and rule ID. dcg 0.18.1 still
+passes a wrong-rule denial in its own harness, so the independent rule ID
+check stays and the docs name 0.18.1.
+
+Verification: passing (test/run.sh, validate-packs.sh, dprint check).
+EOF
+git add -A && git commit -q -F ../msg.txt && git push -q -u origin build/baseline 2>&1 | tail -2; gh pr create --base main --head build/baseline --title 'build(dcg): verify the packs against dcg 0.18.1' --body-file ../msg.txt
+cd /repo; cat > ../msg.txt <<'EOF'
+build(dcg): verify the packs against dcg 0.18.1
+
+Pin dcg v0.18.1 in CI. Each target pins the checksum of its own tarball,
+checked against the release digests: x86_64-unknown-linux-musl and
+aarch64-apple-darwin.
+
+tests/baseline.json is regenerated from the 0.18.1 binary. Only the
+recorded binary version, the generation time and per-case durations
+change; every corpus case keeps its verdict and rule ID. dcg 0.18.1 still
+passes a wrong-rule denial in its own harness, so the independent rule ID
+check stays and the docs name 0.18.1.
+
+Verification: passing (test/run.sh, validate-packs.sh, dprint check).
+EOF
+git add -A && git commit -q -F ../msg.txt && git push -q -u origin build/baseline 2>&1 | tail -2; gh pr create --base main --head build/baseline --title 'build(dcg): verify the packs against dcg 0.18.1' --body-file ../msg.txt
+cd /repo; cat > ../msg.txt <<'EOF'
+build(dcg): verify the packs against dcg 0.18.1
+
+Pin dcg v0.18.1 in CI. Each target pins the checksum of its own tarball,
+checked against the release digests: x86_64-unknown-linux-musl and
+aarch64-apple-darwin.
+
+tests/baseline.json is regenerated from the 0.18.1 binary. Only the
+recorded binary version, the generation time and per-case durations
+change; every corpus case keeps its verdict and rule ID. dcg 0.18.1 still
+passes a wrong-rule denial in its own harness, so the independent rule ID
+check stays and the docs name 0.18.1.
+
+Verification: passing (test/run.sh, validate-packs.sh, dprint check).
+EOF
+git add -A && git commit -q -F ../msg.txt && git push -q -u origin build/baseline 2>&1 | tail -2; gh pr create --base main --head build/baseline --title 'build(dcg): verify the packs against dcg 0.18.1' --body-file ../msg.txt

@@ -8,3 +8,7 @@ DENY	publish_glued_period	silvarbor.access_boundary:registry-publish	npm publish
 DENY	publish_glued_hash	silvarbor.access_boundary:registry-publish	npm publish#c
 DENY	publish_glued_brace	silvarbor.access_boundary:registry-publish	npm publish}
 DENY	publish_glued_quote	silvarbor.access_boundary:registry-publish	npm publish"
+DENY	git_prune_hash	silvarbor.git_safety:git-shared-recovery-data-destroy	git prune#c
+DENY	git_prune_quote	silvarbor.git_safety:git-shared-recovery-data-destroy	git prune"
+DENY	git_prune_dash_n_word	silvarbor.git_safety:git-shared-recovery-data-destroy	git prune -nx
+DENY	git_prune_dry_run_word	silvarbor.git_safety:git-shared-recovery-data-destroy	git prune --dry-runx

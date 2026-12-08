@@ -62,3 +62,9 @@ DENY	xlong_wrappers_npm_publish	silvarbor.access_boundary:registry-publish	wrapp
 # neighbouring publish must still deny.
 ALLOW	env_commit_heredoc_push	-	env	@fixture:commit-heredoc-push-pr.txt
 DENY	env_commit_heredoc_publish	silvarbor.access_boundary:registry-publish	env	@fixture:commit-heredoc-then-publish.txt
+# A command of about 4300 characters (commit message heredoc, push and pull
+# request, repeated) must finish evaluation: the git prune rule once exceeded
+# its regex step limit on it and dcg denied it
+# unverified. A following git prune must still deny.
+ALLOW	env_gh_long_body	-	env	@fixture:gh-pr-create-long-body.txt
+DENY	env_gh_long_body_prune	silvarbor.git_safety:git-shared-recovery-data-destroy	env	@fixture:gh-pr-create-long-body-then-prune.txt
